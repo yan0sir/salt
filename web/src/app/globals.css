@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens (see website-brief.md §3) ---------- */
+:root {
+  --salt-black: #0a0a0a;
+  --salt-white: #ffffff;
+  --salt-paper: #f4f1ea;
+  --salt-grey-600: #5c5c5c;
+  --salt-grey-200: #d9d6cf;
+  --stripe: 24px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --stripe: 16px;
+  }
+}
+
+@theme inline {
+  --color-ink: var(--salt-black);
+  --color-salt: var(--salt-white);
+  --color-paper: var(--salt-paper);
+  --color-grey-600: var(--salt-grey-600);
+  --color-grey-200: var(--salt-grey-200);
+  --font-display: var(--font-bebas), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+/* @theme inline values aren't emitted as variables, so custom classes use these */
+:root {
+  --display-face: var(--font-bebas), "Arial Narrow", sans-serif;
+  --body-face: var(--font-inter), system-ui, sans-serif;
+  --slogan-face: var(--font-montserrat), "Arial Black", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--salt-paper);
+  color: var(--salt-black);
+  font-family: var(--body-face);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Type ---------- */
+.display {
+  font-family: var(--display-face);
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.005em;
+  font-weight: 400;
+}
+
+.label {
+  font-family: var(--body-face);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* ---------- Stripes ---------- */
+.stripes-v {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--salt-black) 0 var(--stripe),
+    var(--salt-white) var(--stripe) calc(var(--stripe) * 2)
+  );
+}
+
+.stripes-diag {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--salt-black) 0 var(--stripe),
+    var(--salt-white) var(--stripe) calc(var(--stripe) * 2)
+  );
+}
+
+/* Food-truck awning: vertical stripes ending in scallops */
+.awning {
+  --w: calc(var(--stripe) * 2);
+  height: calc(var(--stripe) * 2.5);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--salt-black) 0 var(--w),
+    var(--salt-white) var(--w) calc(var(--w) * 2)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--w) / 2) no-repeat,
+    radial-gradient(circle at 50% 0, #000 calc(var(--w) / 2 - 0.5px), transparent calc(var(--w) / 2))
+      left bottom / var(--w) calc(var(--w) / 2) repeat-x;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--w) / 2) no-repeat,
+    radial-gradient(circle at 50% 0, #000 calc(var(--w) / 2 - 0.5px), transparent calc(var(--w) / 2))
+      left bottom / var(--w) calc(var(--w) / 2) repeat-x;
+}
+
+/* outline the scallops (filter must sit on a parent: masks clip their own filter) */
+.awning-wrap {
+  filter: drop-shadow(0 2px 0 var(--salt-black)) drop-shadow(0 -0.5px 0 var(--salt-black));
+}
+
+/* ---------- Marquee ---------- */
+.marquee {
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+}
+
+.marquee__track {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  min-width: 100%;
+  animation: marquee var(--marquee-speed, 30s) linear infinite;
+}
+
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee--reverse .marquee__track {
+  animation-direction: reverse;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* ---------- Stickers ---------- */
+.sticker {
+  transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sticker:hover {
+  animation: wobble 500ms ease-in-out;
+}
+
+@keyframes wobble {
+  0%, 100% { transform: rotate(var(--tilt, 0deg)) scale(1); }
+  25% { transform: rotate(calc(var(--tilt, 0deg) - 10deg)) scale(1.08); }
+  50% { transform: rotate(calc(var(--tilt, 0deg) + 8deg)) scale(1.08); }
+  75% { transform: rotate(calc(var(--tilt, 0deg) - 4deg)) scale(1.04); }
+}
+
+/* ---------- Salt trail: stops wait in the dark until the trail reaches them ---------- */
+.trail-armed [data-trail-stop] {
+  transition: opacity 350ms ease, transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.trail-armed [data-trail-stop]:not(.is-lit) {
+  opacity: 0.22;
+  transform: translateY(6px);
+}
+
+/* ---------- Focus ---------- */
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee__track,
+  .sticker:hover {
+    animation: none;
+  }
+}

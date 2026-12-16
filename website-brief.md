@@ -68,7 +68,7 @@ Type scale (fluid with `clamp()`): Display XL 72–160px · H1 48–96 · H2 36�
 
   | Truck icon | File | Traced details |
   |---|---|---|
-  | Burger | `burger.svg` | Dome bun with three dots, a cheese line, a sauce line with a drip, a patty line, a rounded bottom bun |
+  | Burger | `burger.svg` | Redrawn after the round SALT badge: solid dome bun, zigzag, solid patty and bottom bun |
   | Fries | `fries.svg` | Three U-shaped outlined fries, box with a straight left side, a slanted right side and a curved bottom |
   | Drink | `drink.svg` | Outlined bent straw, rounded lid band, cup with a straight left side and a slanted right side, drink wave |
   | Ice-cream cone | `ice-cream.svg` | Redrawn front-facing and symmetrical (by client request): three-bump scoop overhanging a straight cone, with a waffle lattice |

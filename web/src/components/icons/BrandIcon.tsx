@@ -1,43 +1,38 @@
-// The five SALT brand icons, traced from the truck (source: /assets/icons/*.svg).
+// The five SALT brand icons. Burger, ice cream, fries and drink follow the round SALT badge
+// (assets/reference/salt-badge-icons.png); the salt shaker is traced from the truck. Sources: /assets/icons/*.svg
 import type { SVGProps } from "react";
-import { burgerOfficial } from "@/components/icons/BrandArt";
 
 export type BrandIconName = "burger" | "fries" | "drink" | "ice-cream" | "salt-shaker";
 
 const paths: Record<BrandIconName, React.ReactNode> = {
-  // Official burger artwork (client file), fitted to the 48 grid
   burger: (
-    <path
-      fill="currentColor"
-      stroke="none"
-      fillRule="evenodd"
-      transform="translate(5.87 3.00) scale(0.2093)"
-      d={burgerOfficial.d}
-    />
+    <>
+      <path fill="currentColor" stroke="none" d="M6 19.4C6 10.4 14 4 24 4S42 10.4 42 19.4Z"/>
+      <path strokeWidth="1.7" strokeLinejoin="miter" d="M5.6 22.65L7.15 24.75L8.7 22.65L10.25 24.75L11.8 22.65L13.35 24.75L14.9 22.65L16.45 24.75L18 22.65L19.55 24.75L21.1 22.65L22.65 24.75L24.2 22.65L25.75 24.75L27.3 22.65L28.85 24.75L30.4 22.65L31.95 24.75L33.5 22.65L35.05 24.75L36.6 22.65L38.15 24.75L39.7 22.65L41.25 24.75"/>
+      <rect fill="currentColor" stroke="none" x="4.8" y="28.9" width="38.4" height="5.4" rx="2.7"/>
+      <path fill="currentColor" stroke="none" d="M5.8 37H42.2A1 1 0 0 1 43.2 38V40.4A3.6 3.6 0 0 1 39.6 44H8.4A3.6 3.6 0 0 1 4.8 40.4V38A1 1 0 0 1 5.8 37Z"/>
+    </>
   ),
   fries: (
     <>
-      <path d="M15.3 17V8.8C15.3 7.3 15.9 6.6 17.5 6.6C19.1 6.6 19.9 7.2 19.9 8.8L19.5 15.5" />
-      <path d="M22.9 11.5V8C22.9 7 23.5 6.6 24.5 6.6H26.1C27 6.6 27.5 7.2 27.5 8L27 15" />
-      <path d="M29.6 15.2L30.2 8.8C30.4 7.2 31.2 6.5 32.6 6.5C34.2 6.5 34.9 7.4 34.7 9.1L33.9 16.8" />
-      <path d="M10.6 19.4H37" />
-      <path d="M10.6 19.4L11.6 40.3C15.5 39.2 20 38.8 24 38.9C27 39 29.5 39.6 31.6 41L37.1 18.6" />
+      <path strokeWidth="1.5" d="M14.68 27.32L10.78 8.92A1.55 1.55 0 0 1 13.82 8.28L17.72 26.68M17.66 27.19L15.06 5.59A1.55 1.55 0 0 1 18.14 5.21L20.74 26.81M20.85 27.08L19.65 3.48A1.55 1.55 0 0 1 22.75 3.32L23.95 26.92M24.05 26.92L25.25 3.32A1.55 1.55 0 0 1 28.35 3.48L27.15 27.08M27.26 26.81L29.86 5.21A1.55 1.55 0 0 1 32.94 5.59L30.34 27.19M30.28 26.68L34.18 8.28A1.55 1.55 0 0 1 37.22 8.92L33.32 27.32"/>
+      <path fill="currentColor" stroke="none" d="M11.6 23.4C17.4 27.6 30.6 27.6 36.4 23.4L33.8 45.8H14.2Z"/>
     </>
   ),
   drink: (
     <>
-      <path d="M23 10.5V8.3C23 7.7 22.6 7.3 22 7.3H17.4C16.8 7.3 16.5 7 16.5 6.4V5.3C16.5 4.8 16.9 4.4 17.4 4.4H24.4C25 4.4 25.4 4.8 25.4 5.4V11" />
-      <rect x="12.3" y="13.1" width="23.3" height="3.9" rx="1.8" />
-      <path d="M14 17V42.8H30.3L33.6 17" />
-      <path d="M15 29.6C16.6 28 18.6 27.2 20.6 27.3C22.9 27.4 24 29.5 25.6 30.3C27.1 31 28.8 30.9 30.2 30.6" />
+      <path d="M14.2 17.6C14.2 11.6 18.6 7 24 7S33.8 11.6 33.8 17.6"/>
+      <rect x="11.2" y="17.6" width="25.6" height="4.8" rx="2"/>
+      <path d="M13.6 22.4L16 45.2H32L34.4 22.4"/>
+      <path strokeWidth="1.6" d="M11.8 2.6C15.8 3.4 18.5 5.6 19.9 8.6L26.6 41.4"/>
     </>
   ),
   "ice-cream": (
     <>
-      <path d="M11.8 20C10.6 17 12.2 13.2 15.6 12.6C16.6 7.6 20 4 24 4C28 4 31.4 7.6 32.4 12.6C35.8 13.2 37.4 17 36.2 20Z" />
-      <path d="M15.6 12.6C17.2 12.8 18.4 13.9 18.7 15.4M32.4 12.6C30.8 12.8 29.6 13.9 29.3 15.4" />
-      <path d="M14 20L24 44L34 20" />
-      <path d="M20.5 20L27.25 36.2M27 20L30.5 28.4M27.5 20L20.75 36.2M21 20L17.5 28.4" />
+      <path d="M14.6 20.4C13 19.5 13.1 16.5 15.6 15.6C15.4 13.2 16.9 11.6 18.9 11.2C18.8 8.6 20.6 6.6 23 6.1C22.8 4.9 23.4 3.4 24.6 2.4C25.2 3.7 25.9 4.9 26.5 6.2C28.9 6.9 30.2 9 29.7 11.3C31.7 11.9 33 13.6 32.6 15.7C35.1 16.7 35.2 19.6 33.6 20.4"/>
+      <path strokeWidth="1.4" d="M15.6 15.6C20 18 27.5 17.8 32.6 15.7M18.9 11.2C22.2 13 26.7 12.9 29.7 11.3M23 6.1C24.2 6.9 25.5 6.8 26.5 6.2"/>
+      <path d="M14 20.4H34.2M15.4 20.4L24.2 45.6L32.9 20.4"/>
+      <path strokeWidth="1.1" d="M30.7 20.4L31.81 23.57M27.41 20.4L30.17 28.3M24.13 20.4L28.54 33.03M30.79 20.4L23.14 42.57M20.85 20.4L26.91 37.76M27.51 20.4L21.49 37.84M17.56 20.4L25.28 42.48M24.23 20.4L19.84 33.12M20.96 20.4L18.19 28.4M17.68 20.4L16.54 23.68"/>
     </>
   ),
   "salt-shaker": (

@@ -1,14 +1,15 @@
 "use client";
 
-// The SALT neon sign from the beach (assets/reference/neon-sign-*.webp/png): front-facing letters with a
-// warm neon tube along each outline, standing on night sand that the light spills onto.
+// The SALT light-box sign from the beach (assets/reference/sign-lit-night.png, sign-day.png): front-facing,
+// fully lit letters on a black base, sitting on night sand that the warm light spills onto.
 // It stays dark until it scrolls into view, then flickers on (see .neon-* in globals.css).
 import { useEffect, useRef, useState } from "react";
 
 const W = 1600;
 const H = 620;
 const CX = W / 2;
-const BASELINE = 372; // letters stand on the sand here
+const BASELINE = 356; // letters stand on the base here
+const BASE_BOTTOM = 388; // the base sits on the sand here
 const SAND_TOP = 330; // horizon: where the sand starts
 const LETTERS = ["S", "A", "L", "T"] as const;
 
@@ -94,7 +95,7 @@ export function NeonSign({ className = "" }: { className?: string }) {
           </filter>
 
           {/* light falls off away from the sign */}
-          <radialGradient id="neon-pool" cx={CX} cy={BASELINE + 8} r="760" gradientUnits="userSpaceOnUse" gradientTransform={`translate(${CX} ${BASELINE + 8}) scale(1 0.26) translate(${-CX} ${-(BASELINE + 8)})`}>
+          <radialGradient id="neon-pool" cx={CX} cy={BASE_BOTTOM} r="760" gradientUnits="userSpaceOnUse" gradientTransform={`translate(${CX} ${BASE_BOTTOM}) scale(1 0.26) translate(${-CX} ${-(BASE_BOTTOM)})`}>
             <stop offset="0" stopColor="#fff" />
             <stop offset="0.35" stopColor="#fff" stopOpacity="0.75" />
             <stop offset="0.75" stopColor="#fff" stopOpacity="0.18" />
@@ -108,11 +109,22 @@ export function NeonSign({ className = "" }: { className?: string }) {
             <stop offset="0" stopColor="#0a0a0a" />
             <stop offset="1" stopColor="#0a0a0a" stopOpacity="0" />
           </linearGradient>
+          {/* lit face: bright white core, warmer toward the bottom */}
+          <linearGradient id="neon-face" x1="0" y1={BASELINE - 245} x2="0" y2={BASELINE} gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#fffdf7" />
+            <stop offset="0.6" stopColor="#fff4dd" />
+            <stop offset="1" stopColor="#ffe2b0" />
+          </linearGradient>
+          <linearGradient id="neon-base-lit" x1={CX - 350} y1="0" x2={CX + 350} y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#ffc982" stopOpacity="0" />
+            <stop offset="0.5" stopColor="#ffc982" stopOpacity="0.7" />
+            <stop offset="1" stopColor="#ffc982" stopOpacity="0" />
+          </linearGradient>
           <linearGradient id="neon-top-fade" x1="0" y1="0" x2="0" y2="170" gradientUnits="userSpaceOnUse">
             <stop offset="0" stopColor="#0a0a0a" />
             <stop offset="1" stopColor="#0a0a0a" stopOpacity="0" />
           </linearGradient>
-          <radialGradient id="neon-warm-pool" cx={CX} cy={BASELINE + 6} r="560" gradientUnits="userSpaceOnUse" gradientTransform={`translate(${CX} ${BASELINE + 6}) scale(1 0.2) translate(${-CX} ${-(BASELINE + 6)})`}>
+          <radialGradient id="neon-warm-pool" cx={CX} cy={BASE_BOTTOM - 2} r="560" gradientUnits="userSpaceOnUse" gradientTransform={`translate(${CX} ${BASE_BOTTOM - 2}) scale(1 0.2) translate(${-CX} ${-(BASE_BOTTOM - 2)})`}>
             <stop offset="0" stopColor="#ffb766" stopOpacity="0.55" />
             <stop offset="0.5" stopColor="#ff9a3d" stopOpacity="0.16" />
             <stop offset="1" stopColor="#ff9a3d" stopOpacity="0" />
@@ -134,7 +146,7 @@ export function NeonSign({ className = "" }: { className?: string }) {
             <feGaussianBlur stdDeviation="16 9" />
           </filter>
           <clipPath id="neon-sand-clip">
-            <rect x="0" y={BASELINE + 14} width={W} height={H} />
+            <rect x="0" y={BASE_BOTTOM} width={W} height={H} />
           </clipPath>
         </defs>
 
@@ -151,9 +163,9 @@ export function NeonSign({ className = "" }: { className?: string }) {
           </g>
           <rect x="0" y={SAND_TOP} width={W} height={H - SAND_TOP} fill="url(#neon-warm-pool)" />
           {/* soft, blurred reflection on the sand */}
-          <g clipPath="url(#neon-sand-clip)" opacity="0.16">
-            <g transform={`translate(0 ${2 * (BASELINE + 14)}) scale(1 -1)`}>
-              <Word fill="none" stroke="#ffbf73" strokeWidth="10" filter="url(#neon-reflect)" />
+          <g clipPath="url(#neon-sand-clip)" opacity="0.22">
+            <g transform={`translate(0 ${2 * BASE_BOTTOM - 2 * (BASE_BOTTOM - BASELINE)}) scale(1 -1)`}>
+              <Word fill="#ffc982" stroke="#ffc982" strokeWidth="6" filter="url(#neon-reflect)" />
             </g>
           </g>
         </g>
@@ -161,23 +173,20 @@ export function NeonSign({ className = "" }: { className?: string }) {
         {/* fade the warm haze out before the top edge, so it never shows a hard line */}
         <rect x="0" y="0" width={W} height="170" fill="url(#neon-top-fade)" />
 
-        {/* contact shadow + base the letters stand on */}
-        <ellipse cx={CX} cy={BASELINE + 16} rx="360" ry="10" fill="#000" opacity="0.6" />
-        <rect x={CX - 335} y={BASELINE + 2} width="670" height="14" rx="2" fill="#151412" />
-        <rect x={CX - 335} y={BASELINE + 2} width="670" height="2" fill="#3a352e" />
+        {/* contact shadow + the black base the letters stand on, sitting on the sand */}
+        <ellipse cx={CX} cy={BASE_BOTTOM} rx="390" ry="13" fill="#000" opacity="0.7" />
+        <rect x={CX - 350} y={BASELINE} width="700" height={BASE_BOTTOM - BASELINE} rx="3" fill="#121110" />
 
-        {/* letter bodies: dark painted metal */}
-        <Word fill="#141311" stroke="#2c2924" strokeWidth="3" strokeLinejoin="round" />
+        {/* letter faces, unlit: what you see before the sign switches on */}
+        <Word fill="#2a2824" stroke="#2a2824" strokeWidth="6" strokeLinejoin="round" />
 
-        {/* unlit glass tube, visible before the sign comes on */}
-        <Word fill="none" stroke="#5c564c" strokeWidth="4" strokeLinejoin="round" />
-
-        {/* the light */}
+        {/* the light: fully lit faces with a warm glow around them */}
         <g className="neon-tubes">
-          <Word fill="none" stroke="#ff9f45" strokeWidth="22" strokeLinejoin="round" filter="url(#neon-halo)" opacity="0.7" />
-          <Word fill="none" stroke="#ffc37a" strokeWidth="11" strokeLinejoin="round" filter="url(#neon-glow)" />
-          <Word fill="none" stroke="#ffe7bf" strokeWidth="6" strokeLinejoin="round" filter="url(#neon-bloom)" />
-          <Word fill="none" stroke="#fffaf0" strokeWidth="3" strokeLinejoin="round" />
+          <Word fill="#ffa64d" stroke="#ffa64d" strokeWidth="26" strokeLinejoin="round" filter="url(#neon-halo)" opacity="0.6" />
+          <Word fill="#ffd49a" stroke="#ffd49a" strokeWidth="12" strokeLinejoin="round" filter="url(#neon-glow)" opacity="0.85" />
+          <Word fill="url(#neon-face)" stroke="url(#neon-face)" strokeWidth="6" strokeLinejoin="round" />
+          {/* light falling on the top of the base */}
+          <rect x={CX - 350} y={BASELINE} width="700" height="5" fill="url(#neon-base-lit)" />
         </g>
       </svg>
     </div>

@@ -152,7 +152,7 @@ Global: the header `ORDER NOW` button opens the **app picker**. It asks for the 
 7. **Truck hire band:** a dark section, `PASS THE SALT.` CTAs: `BOOK THE TRUCK` and WhatsApp.
 8. **Franchise band:** a short credibility pitch (years, branches, countries). CTA: `PARTNER WITH US`.
 9. **Social grid:** Instagram/TikTok tiles with a follow marquee.
-10. **Footer:** logo, nav, countries, socials, legal, and a small print-style stripe.
+10. **Footer:** Happy Salting wave, truck lockup, nav, countries, socials. It ends with the **SALT neon sign** standing on night beach sand, after the real signs (`assets/reference/neon-sign-*`): front-facing letters with warm neon tubes on their outlines and light spilling onto the sand. It flickers on when it scrolls into view, the L catches late, and the T blips now and then. Then the legal row.
 
 ### Menu
 A sticky category nav (Sliders, Sides, Sauces, Drinks, Desserts **[TBD]**). Each item row shows the name, a description, the price (may vary by country), and tags (spicy, veg, new, limited). A rotating "limited drop" banner matches the brand's unpredictability. A country switch changes prices and availability. An `ORDER NOW` button is sticky on mobile.

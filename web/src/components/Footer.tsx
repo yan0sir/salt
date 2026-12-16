@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BrandArt } from "@/components/icons/BrandArt";
 import { SloganBand } from "@/components/SloganBand";
+import { NeonSign } from "@/components/NeonSign";
 import { countries, nav, social } from "@/content/home";
 import { BrandIcon, brandIconNames } from "@/components/icons/BrandIcon";
 
@@ -75,6 +76,7 @@ export function Footer() {
           <p className="mt-4 text-salt/75">{social.handle}</p>
         </div>
       </div>
+      <NeonSign />
       <div className="border-t border-salt/20">
         <div className="mx-auto max-w-7xl px-4 sm:px-8 py-6 flex flex-col sm:flex-row gap-3 justify-between text-sm text-salt/60">
           <p>© {new Date().getFullYear()} SALT. All rights reserved.</p>
